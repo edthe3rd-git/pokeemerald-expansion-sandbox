@@ -906,8 +906,11 @@ enum __attribute__((packed)) Move
     MOVES_COUNT_GEN9,
 
     // Add any custom moves here, not further down!
-
-    MOVES_COUNT = MOVES_COUNT_GEN9,
+    MOVE_FERTILE_GROUND = 848,
+    MOVE_SUN_JAB = 849,
+    MOVE_EMPERORS_AMBUSH = 850,
+    //end of custom moves
+    MOVES_COUNT = MOVES_COUNT_GEN9 + 3,
 
     // Z Moves
     FIRST_Z_MOVE = MOVES_COUNT,

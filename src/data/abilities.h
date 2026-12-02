@@ -2556,4 +2556,73 @@ const struct AbilityInfo gAbilitiesInfo[ABILITIES_COUNT] =
         .name = _("Aura Guard"),
         .description = COMPOUND_STRING("Unimplemented."),
     },
+    //custom abilities
+    [ABILITY_INCRIMINATE] =
+    {
+        .name = _("Incriminate"),
+        .description = COMPOUND_STRING("Normal moves become Dark."),
+        .aiRating = 8,
+    },
+    [ABILITY_HYDRATE] =
+    {
+        .name = _("Hydrate"),
+        .description = COMPOUND_STRING("Normal moves become Water."),
+        .aiRating = 8,
+    },[ABILITY_FOSSILIZE] =
+    {
+        .name = _("Fossilize"),
+        .description = COMPOUND_STRING("Normal moves become Rock."),
+        .aiRating = 8,
+    },[ABILITY_CONTAMINATE] =
+    {
+        .name = _("Contaminate"),
+        .description = COMPOUND_STRING("Normal moves become Poison."),
+        .aiRating = 8,
+    },[ABILITY_EXCAVATE] =
+    {
+        .name = _("Excavate"),
+        .description = COMPOUND_STRING("Normal moves become Ground."),
+        .aiRating = 8,
+    },[ABILITY_SPECTRALIZE] =
+    {
+        .name = _("Spectralize"),
+        .description = COMPOUND_STRING("Normal moves become Ghost."),
+        .aiRating = 8,
+    },[ABILITY_RUMINATE] =
+    {
+        .name = _("Rumante"),
+        .description = COMPOUND_STRING("Normal moves become Psychic."),
+        .aiRating = 8,
+    },
+    [ABILITY_MECHANIZE] =
+    {
+        .name = _("Mechanize"),
+        .description = COMPOUND_STRING("Normal moves become Steel."),
+        .aiRating = 8,
+    },[ABILITY_MARTIALIZE] =
+    {
+        .name = _("Martialize"),
+        .description = COMPOUND_STRING("Normal moves become Fighting."),
+        .aiRating = 8,
+    },[ABILITY_PULLULATE] =
+    {
+        .name = _("Pullulate"),
+        .description = COMPOUND_STRING("Normal moves become Bug."),
+        .aiRating = 8,
+    },[ABILITY_GERMINATE] =
+    {
+        .name = _("Germinate"),
+        .description = COMPOUND_STRING("Normal moves become Grass."),
+        .aiRating = 8,
+    },[ABILITY_CONFLAGRATE] =
+    {
+        .name = _("Conflagrate"),
+        .description = COMPOUND_STRING("Normal moves become Fire."),
+        .aiRating = 8,
+    },[ABILITY_BLAZING_SOUL] =
+    {
+        .name = _("Blazing Soul"),
+        .description = COMPOUND_STRING("Fire moves have priority."),
+        .aiRating = 6,
+    },
 };

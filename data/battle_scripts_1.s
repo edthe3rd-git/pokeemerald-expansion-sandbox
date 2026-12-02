@@ -6454,3 +6454,35 @@ BattleScript_BelchFails::
 	printstring STRINGID_BELCHCANTSELECT
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
+
+BattleScript_EffectFertileGround::
+	attackcanceler
+	trymovestatchanges
+	trysetvolatile BS_ATTACKER, VOLATILE_ROOT, BattleScript_FertileGroundHeal
+	printstring STRINGID_PKMNPLANTEDROOTS
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_FertileGroundHeal::
+	copybyte gBattlerTarget, gBattlerAttacker
+	setbyte gBattleCommunication, 0
+BattleScript_FertileGroundRestoreTargetHealth:
+	copybyte gBattlerAttacker, gBattlerTarget
+	tryhealquarterhealth BS_TARGET, BattleScript_FertileGroundTryCureStatus
+	healthbarupdate BS_TARGET
+	datahpupdate BS_TARGET, ASSURANCE_DOUBLE
+	printstring STRINGID_PKMNREGAINEDHEALTH
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_FertileGroundTryCureStatus:
+	jumpifstatus BS_TARGET, STATUS1_ANY, BattleScript_FertileGroundCureStatus
+	goto BattleScript_FertileGroundTryRestoreAlly
+BattleScript_FertileGroundCureStatus:
+	curestatus BS_TARGET
+	updatestatusicon BS_TARGET
+	printfromtable gCureStatusStringIds
+	waitmessage B_WAIT_TIME_LONG
+BattleScript_FertileGroundTryRestoreAlly:
+	jumpifbyte CMP_NOT_EQUAL, gBattleCommunication, 0x0, BattleScript_MoveEnd
+	addbyte gBattleCommunication, 1
+	jumpifnoally BS_TARGET, BattleScript_MoveEnd
+	setallytonexttarget BattleScript_FertileGroundRestoreTargetHealth
+	goto BattleScript_MoveEnd
+

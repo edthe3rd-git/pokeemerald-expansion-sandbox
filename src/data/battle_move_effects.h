@@ -1882,4 +1882,12 @@ const struct BattleMoveEffect gBattleMoveEffects[NUM_BATTLE_MOVE_EFFECTS] =
         .battleScript = BattleScript_EffectHit,
         .battleTvScore = 1,
     },
+    //custom
+        [EFFECT_FERTILE_GROUND] =
+    {
+        .battleScript = BattleScript_EffectFertileGround,
+        .battleTvScore = 6,
+        .battleFactoryStyle = FACTORY_STYLE_ENDURANCE,
+        .encourageEncore = TRUE,
+    },
 };

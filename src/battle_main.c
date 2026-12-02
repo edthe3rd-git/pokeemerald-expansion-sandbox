@@ -4397,6 +4397,8 @@ u32 GetBattlerTotalSpeedStat(enum BattlerId battler, enum Ability ability, enum 
         speed *= 2;
     else if (ability == ABILITY_SLOW_START && gBattleMons[battler].volatiles.slowStartTimer != 0)
         speed /= 2;
+    else if (ability == ABILITY_SLOW_START && gBattleMons[battler].volatiles.slowStartTimer == 0)
+        speed *= 1.3;
     else if ((ability == ABILITY_PROTOSYNTHESIS && !gBattleMons[battler].volatiles.transformed && weather & B_WEATHER_SUN) || gBattleMons[battler].volatiles.boosterEnergyActivated)
         speed = (GetParadoxBoostedStatId(battler) == STAT_SPEED) ? (speed * 150) / 100 : speed;
     else if (ability == ABILITY_QUARK_DRIVE && !(gBattleMons[battler].volatiles.transformed) && (gFieldTimers.terrain == B_TERRAIN_ELECTRIC || gBattleMons[battler].volatiles.boosterEnergyActivated))
@@ -4474,6 +4476,12 @@ s32 GetBattleMovePriority(enum BattlerId battler, enum Ability ability, enum Mov
     else if (ability == ABILITY_GALE_WINGS
           && (GetConfig(B_GALE_WINGS) < GEN_7 || IsBattlerAtMaxHp(battler))
           && GetMoveType(move) == TYPE_FLYING)
+    {
+        priority++;
+    }
+    else if (ability == ABILITY_BLAZING_SOUL
+          && (GetConfig(B_GALE_WINGS) < GEN_7 || IsBattlerAtMaxHp(battler))
+          && GetMoveType(move) == TYPE_FIRE)
     {
         priority++;
     }
@@ -5504,6 +5512,42 @@ enum Type TrySetAteType(enum Move move, enum BattlerId battlerAtk, enum Ability 
         break;
     case ABILITY_DRAGONIZE:
         ateType = TYPE_DRAGON;
+        break;
+    case ABILITY_INCRIMINATE:
+        ateType = TYPE_DARK;
+        break;
+    case ABILITY_HYDRATE:
+        ateType = TYPE_WATER;
+        break;
+    case ABILITY_FOSSILIZE:
+        ateType = TYPE_ROCK;
+        break;
+    case ABILITY_CONTAMINATE:
+        ateType = TYPE_POISON;
+        break;
+    case ABILITY_EXCAVATE:
+        ateType = TYPE_GROUND;
+        break;
+    case ABILITY_SPECTRALIZE:
+        ateType = TYPE_GHOST;
+        break;
+    case ABILITY_RUMINATE:
+        ateType = TYPE_PSYCHIC;
+        break;
+    case ABILITY_MECHANIZE:
+        ateType = TYPE_STEEL;
+        break;
+    case ABILITY_MARTIALIZE:
+        ateType = TYPE_FIGHTING;
+        break;
+    case ABILITY_PULLULATE:
+        ateType = TYPE_BUG;
+        break;
+    case ABILITY_GERMINATE:
+        ateType = TYPE_GRASS;
+        break;
+    case ABILITY_CONFLAGRATE:
+        ateType = TYPE_FIRE;
         break;
     default:
         ateType = TYPE_NONE;
